@@ -50,17 +50,78 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
-        background-color: #FFFFFF;
-        color: #0F172A;
+    :root {
+        color-scheme: light !important;
+    }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+    }
+    header[data-testid="stHeader"] {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
     }
     section[data-testid="stSidebar"] {
-        background-color: #F8FAFC;
-        border-right: 1px solid #E2E8F0;
+        background-color: #F8FAFC !important;
+        border-right: 1px solid #E2E8F0 !important;
+        color: #0F172A !important;
     }
-    h1, h2, h3 {
-        color: #0F172A;
+    section[data-testid="stSidebar"] *,
+    .stApp p, .stApp span, .stApp label, .stApp li,
+    div[data-testid="stMarkdownContainer"] p,
+    div[data-testid="stCaptionContainer"] {
+        color: #0F172A !important;
+    }
+    div[data-testid="stCaptionContainer"] p {
+        color: #475569 !important;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #0F172A !important;
         letter-spacing: -0.015em;
+    }
+    /* Inputs, number inputs, text inputs, selectboxes */
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div,
+    .stNumberInput input,
+    .stTextInput input {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border-color: #CBD5E1 !important;
+    }
+    .stNumberInput button {
+        background-color: #F1F5F9 !important;
+        color: #0F172A !important;
+    }
+    /* Tabs */
+    button[data-baseweb="tab"] p {
+        color: #475569 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] p {
+        color: #1D4ED8 !important;
+        font-weight: 600 !important;
+    }
+    /* Metrics */
+    div[data-testid="stMetric"] {
+        background-color: #F8FAFC !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 6px;
+        padding: 0.65rem 0.85rem;
+    }
+    div[data-testid="stMetricLabel"] p {
+        color: #475569 !important;
+    }
+    div[data-testid="stMetricValue"] div {
+        color: #0F172A !important;
+    }
+    /* Download / action buttons */
+    .stDownloadButton button, .stButton button {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+    }
+    .stDownloadButton button:hover, .stButton button:hover {
+        border-color: #1D4ED8 !important;
+        color: #1D4ED8 !important;
     }
     .sci-banner {
         background-color: #F8FAFC;
@@ -70,7 +131,7 @@ st.markdown(
         padding: 0.85rem 1.1rem;
         margin-bottom: 1rem;
         font-size: 0.93rem;
-        color: #1E293B;
+        color: #1E293B !important;
     }
     .sci-warn {
         background-color: #FFFBEB;
@@ -80,12 +141,12 @@ st.markdown(
         padding: 0.85rem 1.1rem;
         margin: 0.75rem 0;
         font-size: 0.92rem;
-        color: #78350F;
+        color: #78350F !important;
     }
     .badge-sim {
         display: inline-block;
         background: #EFF6FF;
-        color: #1D4ED8;
+        color: #1D4ED8 !important;
         border: 1px solid #BFDBFE;
         border-radius: 999px;
         padding: 0.15rem 0.65rem;
@@ -95,18 +156,12 @@ st.markdown(
     .badge-exp {
         display: inline-block;
         background: #ECFDF5;
-        color: #047857;
+        color: #047857 !important;
         border: 1px solid #A7F3D0;
         border-radius: 999px;
         padding: 0.15rem 0.65rem;
         font-size: 0.78rem;
         font-weight: 600;
-    }
-    div[data-testid="stMetric"] {
-        background-color: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
-        padding: 0.65rem 0.85rem;
     }
     </style>
     """,
